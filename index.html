@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Productivity Dashboard - TaskHub</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+	<!-- SIDEBAR -->
+	<aside class="sidebar glass">
+		<div class="logo" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+			<span style="font-size: 2rem; color: #6366f1; margin-bottom: 2px;">📝</span>
+			<h1 style="font-size: 1.5rem; font-weight: 800; color: #4f46e5; margin: 0; letter-spacing: 1px;">TaskHub</h1>
+			<p style="color: #9ca3af; font-size: 12px; margin: 0;">Productivity Dashboard</p>
+		</div>
+		<nav class="sidebar-menu">
+			<ul>
+				<li class="sidebar-item active" data-section="dashboard"><span class="icon">🏠</span> Dashboard</li>
+				<li class="sidebar-item" data-section="today"><span class="icon">📅</span> Today</li>
+				<li class="sidebar-item" data-section="upcoming"><span class="icon">⏳</span> Upcoming</li>
+				<li class="sidebar-item" data-section="completed"><span class="icon">✅</span> Completed</li>
+				<li class="sidebar-item" data-section="categories"><span class="icon">🗂️</span> Categories</li>
+				<li class="sidebar-item" data-section="settings"><span class="icon">⚙️</span> Settings</li>
+			</ul>
+		</nav>
+		<div class="sidebar-footer">
+			<span class="sidebar-quote">"Small steps every day."</span>
+		</div>
+	</aside>
+
+	<main class="main-content">
+		<!-- TOP HEADER -->
+		<header class="top-header glass">
+			<div class="search-bar">
+				<input type="text" id="searchInput" placeholder="Search tasks, projects..." onkeyup="searchTasks()" />
+				<span class="icon search-icon">🔍</span>
+			</div>
+			<div class="header-actions">
+				<span class="icon notification-icon" title="Notifications">🔔</span>
+				<div class="user-streak">
+					<span class="icon">🔥</span>
+					<span id="streakCount">0-day streak</span>
+				</div>
+				<div class="user-avatar">
+					<span>A</span>
+				</div>
+			</div>
+		</header>
+
+		<!-- HERO / PRODUCTIVITY BANNER -->
+		<section class="hero-banner glass fade-in" style="display: flex; align-items: stretch; min-height: 260px;">
+			<div class="hero-content" style="flex:1; display: flex; flex-direction: column; justify-content: center; gap: 18px;">
+				<h2 style="font-size:2.3rem; font-weight:800; color:#4f46e5; margin:0 0 8px 0;">Stay Productive, Achieve More!</h2>
+				<p style="color:#64748b; font-size:1.15rem; margin-bottom:0;">Track your tasks, boost your focus, and build your best habits. Every day counts.</p>
+				<div class="progress-bar" style="margin-top:10px;">
+					<div class="progress" id="heroProgress"></div>
+				</div>
+				<button class="btn-add-task" style="margin-top:18px; width:max-content;">Start Your First Task</button>
+			</div>
+			<div class="hero-image" style="flex:1; display:flex; align-items:center; justify-content:flex-end;">
+				<img src="image/image1.jpg" alt="Productivity Hero" style="max-width: 340px; width: 90%; min-width: 220px; height: auto; border-radius: 2.2rem; box-shadow: 0 8px 32px #6366f120; object-fit: contain;" />
+			</div>
+		</section>
+
+		<!-- STATISTICS WIDGETS -->
+		<section class="stats-widgets">
+			<div class="stat-card glass fade-in-up">
+				<span class="stat-icon">✅</span>
+				<div class="stat-info">
+					<span class="stat-label">Completed</span>
+					<span class="stat-value" id="completedStat">0</span>
+				</div>
+			</div>
+			<div class="stat-card glass fade-in-up">
+				<span class="stat-icon">📋</span>
+				<div class="stat-info">
+					<span class="stat-label">Pending</span>
+					<span class="stat-value" id="pendingStat">0</span>
+				</div>
+			</div>
+			<div class="stat-card glass fade-in-up">
+				<span class="stat-icon">🌟</span>
+				<div class="stat-info">
+					<span class="stat-label">Productivity</span>
+					<span class="stat-value" id="rateStat">0%</span>
+				</div>
+			</div>
+			<div class="stat-card glass fade-in-up">
+				<span class="stat-icon">⏰</span>
+				<div class="stat-info">
+					<span class="stat-label">Focus Hours</span>
+					<span class="stat-value" id="focusHours">0</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- MAIN TASK SECTION -->
+		<section class="task-section">
+			<div class="section-header">
+				<h2 id="sectionTitle">All Tasks</h2>
+				<button class="btn-add-task" onclick="document.getElementById('taskInput').focus()">+ Add Task</button>
+			</div>
+			<div class="add-task-form glass">
+				<input id="taskInput" type="text" placeholder="Add new task..." onkeypress="handleEnter(event)">
+				<select id="category">
+					<option value="inbox">Inbox</option>
+					<option value="study">Study</option>
+					<option value="personal">Personal</option>
+				</select>
+				<input id="deadlineInput" type="date">
+				<button class="btn-add" onclick="addTask()">Add</button>
+			</div>
+			<ul id="taskList" class="task-list"></ul>
+			<div class="completed-section" id="completedSection">
+				<div class="section-label">Completed</div>
+				<ul id="completedTaskList" class="task-list"></ul>
+			</div>
+		</section>
+
+		<!-- CATEGORY SECTION -->
+		<section class="category-section fade-in-up">
+			<h3>Categories</h3>
+			<div class="category-cards">
+				<div class="category-card work glass">
+					<span style="font-size:2rem;">💼</span>
+					<span>Work</span>
+				</div>
+				<div class="category-card study glass">
+					<span style="font-size:2rem;">📚</span>
+					<span>Study</span>
+				</div>
+				<div class="category-card personal glass">
+					<span style="font-size:2rem;">🏠</span>
+					<span>Personal</span>
+				</div>
+				<div class="category-card fitness glass">
+					<span style="font-size:2rem;">💪</span>
+					<span>Fitness</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- UPCOMING SCHEDULE SECTION -->
+		<section class="schedule-section glass fade-in" style="display: flex; flex-direction: row; align-items: stretch; gap: 32px;">
+			<div style="flex:1; display:flex; align-items:center; justify-content:center;">
+				<img src="image/image4.png" alt="Schedule" style="max-width: 320px; width: 90%; min-width: 180px; height: auto; border-radius: 1.5rem; box-shadow: 0 8px 32px #6366f120; object-fit: contain;" />
+			</div>
+			<div style="flex:2; display:flex; flex-direction:column; justify-content:center;">
+				<div class="schedule-header" style="margin-bottom:18px;">
+					<h3>Upcoming Schedule</h3>
+				</div>
+				<div id="deadlineList" class="deadline-list"></div>
+			</div>
+		</section>
+
+		<!-- EMPTY STATE / MOTIVATION SECTION -->
+		<section class="empty-state-section glass fade-in" id="emptyStateSection" style="display:none; min-height:340px;">
+			<div class="empty-state-content" style="align-items:center; justify-content:center; width:100%;">
+				<img src="image/image5.png" alt="Motivation" style="max-width: 260px; width: 60vw; min-width: 120px; height: auto; border-radius: 2.2rem; box-shadow: 0 8px 32px #6366f120; margin-bottom: 18px;" />
+				<h3 style="font-size:1.5rem; color:#6366f1; margin:0;">Nothing here yet!</h3>
+				<p style="color:#64748b; font-size:1.1rem; margin:0; text-align:center; max-width: 420px;">Start by adding your first task and make today productive. Every big journey starts with a single step.</p>
+			</div>
+		</section>
+
+		<!-- FOOTER SECTION -->
+		<footer class="footer glass">
+			<div class="footer-content">
+				<div class="footer-quote">
+					<span style="font-size:1.5rem; color:#6366f1;">📝</span>
+					<span>“Productivity is never an accident. It is always the result of a commitment to excellence, intelligent planning, and focused effort.”</span>
+				</div>
+				<div class="footer-links">
+					<a href="#">Home</a>
+					<a href="#">About</a>
+					<a href="#">Contact</a>
+				</div>
+				<div class="footer-social">
+					<a href="#" title="Twitter">🐦</a>
+					<a href="#" title="GitHub">💻</a>
+					<a href="#" title="LinkedIn">🔗</a>
+				</div>
+			</div>
+		</footer>
+	</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
